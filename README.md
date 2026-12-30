@@ -1,11 +1,11 @@
 # FindIt: Lost & Found
 
-> **Project 2 — Advanced Data, APIs, & Sensor Integration**
+
 > TM2213 Mobile Programming / Mobile Application Programming
 
 | | |
 |---|---|
-| **Student** | NurLailatul Huda Binti Mohd Ghazali |
+| **Student** | Nurlailatul Huda Binti Mohd Ghazali |
 | **Matric No.** | A210542 |
 | **Programme** | Computer Science (Network Technology) |
 | **Instructor** | Dr. Norizal |
