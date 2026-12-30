@@ -192,9 +192,9 @@ AI tools (Claude / ChatGPT / Gemini) were used to assist with code explanations,
 
 ## 9. e-Portfolio & VSR
 
-- **e-Portfolio:** https://YOUR_USERNAME.github.io
-- **Project 2 VSR:** (YouTube Unlisted link inside the e-Portfolio)
-- **Project 1 VSR:** (YouTube Unlisted link inside the e-Portfolio)
+- **e-Portfolio:** https://github.com/nurlailatulhuda11/mobileapps
+- **Project 2 Github:** https://github.com/nurlailatulhuda11/FindIt-Project2
+- **Project 1 Github:** https://github.com/nurlailatulhuda11/FindIt-Project1
 
 ---
 
