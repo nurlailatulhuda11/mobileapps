@@ -55,7 +55,7 @@
   }
   section h2 .bar{width:6px;height:26px;border-radius:3px;background:var(--teal);display:inline-block;}
   .lead{color:var(--muted);margin:0 0 26px;max-width:70ch;}
-  /* ---------- Hero (single column, no avatar) ---------- */
+  /* ---------- Hero ---------- */
   .hero{
     margin-top:24px;background:linear-gradient(135deg,var(--teal) 0%,var(--teal-dark) 100%);
     color:#fff;border-radius:24px;padding:40px 36px;box-shadow:var(--shadow);
@@ -88,13 +88,70 @@
     color:var(--teal-dark);background:var(--teal-light);padding:4px 10px;border-radius:999px;margin-bottom:10px;
   }
   .card p{margin:0 0 12px;color:var(--muted);font-size:.95rem;}
-  .video{position:relative;width:100%;padding-top:56.25%;background:#0b2b2a;}
+  
+  /* ---------- Screenshot Grid (Macam Contoh) ---------- */
+  .screenshot-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+    padding: 16px;
+    background: #fff;
+  }
+
+  .screenshot-grid.single {
+    grid-template-columns: 1fr;
+  }
+
+  .shot-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: #FDF6F6; /* warna pink lembut macam contoh */
+    border: 1px solid #F0E2E2;
+    border-radius: 12px;
+    padding: 12px;
+  }
+
+  .shot-item img {
+    width: 100%;
+    height: 220px;
+    object-fit: contain;
+    border-radius: 8px;
+    margin-bottom: 8px;
+  }
+
+  .shot-item.single-img img {
+    height: 320px;
+  }
+
+  .shot-caption {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #333;
+    text-align: center;
+    line-height: 1.3;
+  }
+
+  /* ---------- Video ---------- */
+  .video{position:relative;width:100%;padding-top:56.25%;background:#0b2b2a;border-radius:12px;overflow:hidden;}
   .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0;}
+  .video-wrapper {
+    padding: 0 16px 16px;
+  }
+  .video-title {
+    font-size: 0.9rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: var(--ink);
+  }
+
+  /* ---------- Reflection ---------- */
   .reflection{
     background:var(--teal-light);border-left:4px solid var(--teal);border-radius:10px;
     padding:12px 14px;font-size:.92rem;color:var(--ink);margin-top:4px;
   }
   .reflection b{color:var(--teal-dark);}
+  
   .btn{
     display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;font-size:.92rem;
     background:var(--teal);color:#fff;padding:11px 16px;border-radius:12px;margin-top:6px;transition:.2s;
@@ -102,7 +159,8 @@
   .btn:hover{background:var(--teal-dark);transform:translateY(-1px);}
   .btn.ghost{background:transparent;color:var(--teal-dark);border:1.5px solid var(--teal);}
   .btn.ghost:hover{background:var(--teal-light);}
-  .btn-row{display:flex;flex-wrap:wrap;gap:10px;}
+  .btn-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px;}
+  
   /* ---------- Skills / Resources ---------- */
   .chips{display:flex;flex-wrap:wrap;gap:10px;}
   .chip{
@@ -130,56 +188,6 @@
     position:fixed;right:18px;bottom:18px;width:46px;height:46px;border-radius:50%;
     background:var(--teal);color:#fff;display:grid;place-items:center;text-decoration:none;
     font-size:20px;box-shadow:var(--shadow);z-index:40;
-    
-   .to-top{
-    position:fixed;right:18px;bottom:18px;width:46px;height:46px;border-radius:50%;
-    background:var(--teal);color:#fff;display:grid;place-items:center;text-decoration:none;
-    font-size:20px;box-shadow:var(--shadow);z-index:40;
-  }
-
-  /* ---------- Screenshot layout ---------- */
-  .screenshot {
-    width: 100%;
-    background: #0b2b2a;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 10px;
-  }
-
-  .screenshot img {
-    width: 100%;
-    max-height: 360px;
-    object-fit: contain;
-    border-radius: 8px;
-    background: #0b2b2a;
-  }
-
-  /* Grid untuk banyak screenshot dalam satu kad */
-  .screenshot-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 10px;
-    padding: 10px;
-    background: #0b2b2a;
-  }
-
-  .screenshot-grid .screenshot {
-    padding: 0;
-    background: transparent;
-  }
-
-  .screenshot-grid img {
-    max-height: 240px;
-  }
-
-  /* Jika hanya 1 gambar, jadikan lebar penuh */
-  .screenshot-grid.single {
-    grid-template-columns: 1fr;
-  }
-
-  .screenshot-grid.single img {
-    max-height: 360px;
   }
 </style>
 </head>
@@ -225,119 +233,141 @@
     <div class="grid two">
 
       <!-- LAB 1 -->
-<article class="card">
-  <div class="video">
-    <iframe src="https://www.youtube.com/embed/RtZ7Z-7cb0o" title="Lab 1 — UI" loading="lazy"
-      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-  </div>
-
-  <div class="screenshot">
-    <img src="images/Lab1.png" alt="Lab 1 UI Screenshot">
-  </div>
-
-  <div class="card-body">
-    <span class="tag">Lab 1 · UI</span>
-    <h3>Jetpack Compose Basics</h3>
-    <p>Built static screens with Column, Row, Card and Material 3 components, and learned how state drives recomposition.</p>
-    <div class="reflection"><b>Reflection:</b> I learned how declarative UI differs from XML layouts and how modifiers control layout and appearance. Getting spacing and alignment right took practice, but it made later screens much faster to build.</div>
-  </div>
-</article>
+      <article class="card">
+        <div class="screenshot-grid single">
+          <div class="shot-item single-img">
+            <img src="images/Lab1.png" alt="Lab 1 UI Screenshot">
+            <span class="shot-caption">Lab 1: Jetpack Compose Basic UI</span>
+          </div>
+        </div>
+        <div class="video-wrapper">
+          <div class="video-title">Video Self Reflection (VSR)</div>
+          <div class="video">
+            <iframe src="https://www.youtube.com/embed/RtZ7Z-7cb0o" title="Lab 1 — UI" loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+          </div>
+        </div>
+        <div class="card-body">
+          <span class="tag">Lab 1 · UI</span>
+          <h3>Jetpack Compose Basics</h3>
+          <p>Built static screens with Column, Row, Card and Material 3 components, and learned how state drives recomposition.</p>
+          <div class="reflection"><b>Reflection &amp; Lessons Learned:</b><br>I learned how declarative UI differs from XML layouts and how modifiers control layout and appearance. Getting spacing and alignment right took practice, but it made later screens much faster to build.</div>
+        </div>
+      </article>
 
       <!-- LAB 2 -->
       <article class="card">
-        <div class="video">
-          <iframe src="https://www.youtube.com/embed/4MrFkhFgdpQ" title="Lab 2 — Interaction" loading="lazy"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+        <div class="screenshot-grid">
+          <div class="shot-item">
+            <img src="images/Lab2-1.png" alt="Lab 2 UI 1">
+            <span class="shot-caption">State Interaction Screen</span>
+          </div>
+          <div class="shot-item">
+            <img src="images/Lab2-2.png" alt="Lab 2 UI 2">
+            <span class="shot-caption">Input Validation State</span>
+          </div>
+          <div class="shot-item">
+            <img src="images/Lab2-3.png" alt="Lab 2 UI 3">
+            <span class="shot-caption">Result Display Screen</span>
+          </div>
         </div>
-
-        <div class="screenshot">
-    <img src="images/Lab2-1.png" alt="Lab 1 UI Screenshot">
-  </div>
-
-        <div class="screenshot">
-    <img src="images/Lab2-2.png" alt="Lab 1 UI Screenshot">
-  </div>
-        
-        <div class="screenshot">
-    <img src="images/Lab2-3.png" alt="Lab 1 UI Screenshot">
-  </div>
-        
+        <div class="video-wrapper">
+          <div class="video-title">Video Self Reflection (VSR)</div>
+          <div class="video">
+            <iframe src="https://www.youtube.com/embed/4MrFkhFgdpQ" title="Lab 2 — Interaction" loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+          </div>
+        </div>
         <div class="card-body">
           <span class="tag">Lab 2 · Interaction</span>
           <h3>State &amp; User Interaction</h3>
           <p>Added text fields, buttons, validation and state hoisting so user input updates the UI correctly.</p>
-          <div class="reflection"><b>Reflection:</b> I learned to hoist state and pass callbacks, which kept composables reusable and testable. Handling validation and error messages taught me to think about the user's flow, not just the happy path.</div>
+          <div class="reflection"><b>Reflection &amp; Lessons Learned:</b><br>I learned to hoist state and pass callbacks, which kept composables reusable and testable. Handling validation and error messages taught me to think about the user's flow, not just the happy path.</div>
         </div>
       </article>
 
       <!-- LAB 3 -->
       <article class="card">
-        <div class="video">
-          <iframe src="https://www.youtube.com/embed/d2gQOmMQAtM" title="Lab 3 — Material Design" loading="lazy"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+        <div class="screenshot-grid single">
+          <div class="shot-item single-img">
+            <img src="images/Lab3.png" alt="Lab 3 UI Screenshot">
+            <span class="shot-caption">Material 3 Themed Screen</span>
+          </div>
         </div>
-
-          <div class="screenshot">
-    <img src="images/Lab3.png" alt="Lab 1 UI Screenshot">
-  </div>
-        
+        <div class="video-wrapper">
+          <div class="video-title">Video Self Reflection (VSR)</div>
+          <div class="video">
+            <iframe src="https://www.youtube.com/embed/d2gQOmMQAtM" title="Lab 3 — Material Design" loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+          </div>
+        </div>
         <div class="card-body">
           <span class="tag">Lab 3 · Material Design</span>
           <h3>Theming &amp; Material 3</h3>
           <p>Applied a consistent colour scheme, typography and dark-mode support using Material 3 theme tokens.</p>
-          <div class="reflection"><b>Reflection:</b> I learned how theme tokens (colorScheme, shapes, typography) make an app feel cohesive and how dark mode should be designed, not just inverted. This directly shaped the teal theme used in FindIt.</div>
+          <div class="reflection"><b>Reflection &amp; Lessons Learned:</b><br>I learned how theme tokens (colorScheme, shapes, typography) make an app feel cohesive and how dark mode should be designed, not just inverted. This directly shaped the teal theme used in FindIt.</div>
         </div>
       </article>
 
       <!-- LAB 4 -->
       <article class="card">
-        <div class="video">
-          <iframe src="https://www.youtube.com/embed/BSYwg0PXoTM" title="Lab 4 — Navigation" loading="lazy"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+        <div class="screenshot-grid">
+          <div class="shot-item">
+            <img src="images/Lab4-1.png" alt="Lab 4 UI 1">
+            <span class="shot-caption">Navigation Host Setup</span>
+          </div>
+          <div class="shot-item">
+            <img src="images/Lab4-2.png" alt="Lab 4 UI 2">
+            <span class="shot-caption">Passing Route Arguments</span>
+          </div>
+          <div class="shot-item">
+            <img src="images/Lab4-3.png" alt="Lab 4 UI 3">
+            <span class="shot-caption">Bottom Navigation Tabs</span>
+          </div>
+          <div class="shot-item">
+            <img src="images/Lab4-4.png" alt="Lab 4 UI 4">
+            <span class="shot-caption">Back Stack Handling</span>
+          </div>
         </div>
-
-          <div class="screenshot">
-    <img src="images/Lab4-1.png" alt="Lab 1 UI Screenshot">
-  </div>
-             <div class="screenshot">
-    <img src="images/Lab4-2.png" alt="Lab 1 UI Screenshot">
-  </div>
-
-             <div class="screenshot">
-    <img src="images/Lab4-3.png" alt="Lab 1 UI Screenshot">
-  </div>
-
-             <div class="screenshot">
-    <img src="images/Lab4-4.png" alt="Lab 1 UI Screenshot">
-  </div>
-        
+        <div class="video-wrapper">
+          <div class="video-title">Video Self Reflection (VSR)</div>
+          <div class="video">
+            <iframe src="https://www.youtube.com/embed/BSYwg0PXoTM" title="Lab 4 — Navigation" loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+          </div>
+        </div>
         <div class="card-body">
           <span class="tag">Lab 4 · Navigation</span>
           <h3>Multi-screen Navigation</h3>
           <p>Implemented NavHost, routes with arguments, bottom navigation and back-stack handling across multiple screens.</p>
-          <div class="reflection"><b>Reflection:</b> I learned how routes and arguments work and why popUpTo/launchSingleTop matter for bottom tabs. This became the backbone of Project 1 and Project 2's 7-screen flow.</div>
+          <div class="reflection"><b>Reflection &amp; Lessons Learned:</b><br>I learned how routes and arguments work and why popUpTo/launchSingleTop matter for bottom tabs. This became the backbone of Project 1 and Project 2's 7-screen flow.</div>
         </div>
       </article>
 
       <!-- LAB 5 -->
       <article class="card">
-        <div class="video">
-          <iframe src="https://www.youtube.com/embed/cbTLzQ1uv_w" title="Lab 5 — Room" loading="lazy"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+        <div class="screenshot-grid">
+          <div class="shot-item">
+            <img src="images/Lab5-1.png" alt="Lab 5 Room 1">
+            <span class="shot-caption">Room Database Entity</span>
+          </div>
+          <div class="shot-item">
+            <img src="images/Lab5-2.png" alt="Lab 5 Room 2">
+            <span class="shot-caption">Flow Data Observation</span>
+          </div>
         </div>
-             <div class="screenshot">
-    <img src="images/Lab5-1.png" alt="Lab 1 UI Screenshot">
-  </div>
-
-             <div class="screenshot">
-    <img src="images/Lab5-2.png" alt="Lab 1 UI Screenshot">
-  </div>
-        
+        <div class="video-wrapper">
+          <div class="video-title">Video Self Reflection (VSR)</div>
+          <div class="video">
+            <iframe src="https://www.youtube.com/embed/cbTLzQ1uv_w" title="Lab 5 — Room" loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+          </div>
+        </div>
         <div class="card-body">
           <span class="tag">Lab 5 · Room</span>
           <h3>Local Persistence with Room</h3>
           <p>Created entities, DAOs and a database, then observed data as Flow so the UI updates automatically.</p>
-          <div class="reflection"><b>Reflection:</b> I learned how Room turns SQLite into type-safe Kotlin objects and how Flow keeps the UI in sync. Understanding suspend functions and coroutines here made the Project 2 data layer much cleaner.</div>
+          <div class="reflection"><b>Reflection &amp; Lessons Learned:</b><br>I learned how Room turns SQLite into type-safe Kotlin objects and how Flow keeps the UI in sync. Understanding suspend functions and coroutines here made the Project 2 data layer much cleaner.</div>
         </div>
       </article>
 
@@ -353,26 +383,34 @@
 
       <!-- PROJECT 1 -->
       <article class="card">
-        <div class="video">
-          <iframe src="https://www.youtube.com/embed/i8n4gDi_-74" title="Project 1 VSR" loading="lazy"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+        <div class="screenshot-grid">
+          <div class="shot-item">
+            <img src="images/Project1-1.png" alt="Project 1 UI 1">
+            <span class="shot-caption">Project 1: Publishing a New Adobe Skill</span>
+          </div>
+          <div class="shot-item">
+            <img src="images/Project1-2.png" alt="Project 1 UI 2">
+            <span class="shot-caption">Project 1: Newly Published Skill in Discover</span>
+          </div>
+          <div class="shot-item single-img" style="grid-column: 1 / -1;">
+            <img src="images/Project1-3.png" alt="Project 1 UI 3">
+            <span class="shot-caption">Project 1: User Profile Management</span>
+          </div>
         </div>
-
-             <div class="screenshot">
-    <img src="images/Project1-1.png" alt="Lab 1 UI Screenshot">
-  </div>
-
-             <div class="screenshot">
-    <img src="images/Project-2.png" alt="Lab 1 UI Screenshot">
-  </div>
-        
+        <div class="video-wrapper">
+          <div class="video-title">Video Self Reflection (VSR)</div>
+          <div class="video">
+            <iframe src="https://www.youtube.com/embed/i8n4gDi_-74" title="Project 1 VSR" loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+          </div>
+        </div>
         <div class="card-body">
           <span class="tag">Project 1 · Lab 4 + Working Features</span>
           <h3>FindIt: Lost &amp; Found (v1)</h3>
           <p><b>Problem:</b> Students lose items around campus and have no central place to report or search for them, so items go unclaimed. FindIt lets users post lost/found items and browse listings in one shared space.</p>
-          <div class="reflection"><b>Lessons learned:</b> I learned how to structure a multi-screen Compose app with a shared ViewModel and how navigation arguments pass item IDs to detail screens. I also learned to design empty states and validation so the app feels complete, not just functional.</div>
+          <div class="reflection"><b>Reflection &amp; Lessons Learned:</b><br>I learned how to structure a multi-screen Compose app with a shared ViewModel and how navigation arguments pass item IDs to detail screens. I also learned to design empty states and validation so the app feels complete, not just functional.</div>
           <div class="btn-row">
-            <a class="btn" href="https://github.com/nurlailatulhuda11/FindIt-Project1" target="_blank" rel="noopener">💻 GitHub</a>
+            <a class="btn" href="https://github.com/nurlailatulhuda11/FindIt-Project1" target="_blank" rel="noopener">💻 View on GitHub</a>
             <a class="btn ghost" href="https://youtu.be/i8n4gDi_-74" target="_blank" rel="noopener">▶ Watch Video</a>
           </div>
         </div>
@@ -380,34 +418,38 @@
 
       <!-- PROJECT 2 -->
       <article class="card">
-        <div class="video">
-          <iframe src="https://www.youtube.com/embed/xQzeMlgV4Tg" title="Project 2 VSR" loading="lazy"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+        <div class="screenshot-grid">
+          <div class="shot-item">
+            <img src="images/Project2-1.png" alt="Project 2 UI 1">
+            <span class="shot-caption">Project 2: Discover Screen with Learning Resources</span>
+          </div>
+          <div class="shot-item">
+            <img src="images/Project2-2.png" alt="Project 2 UI 2">
+            <span class="shot-caption">Project 2: Book Search Results from Open Library API</span>
+          </div>
+          <div class="shot-item">
+            <img src="images/Project2-3.png" alt="Project 2 UI 3">
+            <span class="shot-caption">Project 2: Location-Based Study Feature</span>
+          </div>
+          <div class="shot-item">
+            <img src="images/Project2-4.png" alt="Project 2 UI 4">
+            <span class="shot-caption">Project 2: Everyday Skills Retrieved from Firebase</span>
+          </div>
         </div>
-
-             <div class="screenshot">
-    <img src="images/Project2-1.png" alt="Lab 1 UI Screenshot">
-  </div>
-
-             <div class="screenshot">
-    <img src="images/Project2-2.png" alt="Lab 1 UI Screenshot">
-  </div>
-
-        <div class="screenshot">
-    <img src="images/Project2-3.png" alt="Lab 1 UI Screenshot">
-  </div>
-
-        <div class="screenshot">
-    <img src="images/Project2-4.png" alt="Lab 1 UI Screenshot">
-  </div>
-        
+        <div class="video-wrapper">
+          <div class="video-title">Video Self Reflection (VSR)</div>
+          <div class="video">
+            <iframe src="https://www.youtube.com/embed/xQzeMlgV4Tg" title="Project 2 VSR" loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+          </div>
+        </div>
         <div class="card-body">
           <span class="tag">Project 2 · Room + API + Sensors + Cloud</span>
           <h3>FindIt: Lost &amp; Found (v2)</h3>
           <p><b>Problem:</b> Lost items are only useful if people nearby can see them and contact the finder quickly. Project 2 adds local persistence, live location, a community board and cloud sync so reports reach more people.</p>
-          <div class="reflection"><b>Lessons learned:</b> I learned how to combine Room (offline reports), Retrofit + OpenStreetMap Nominatim (reverse geocoding), FusedLocationProvider (GPS sensor), Camera/Gallery (photo capture via FileProvider) and Firebase Firestore (community board). Handling permissions, async callbacks and error states taught me that real apps are mostly about managing failure gracefully.</div>
+          <div class="reflection"><b>Reflection &amp; Lessons Learned:</b><br>I learned how to combine Room (offline reports), Retrofit + OpenStreetMap Nominatim (reverse geocoding), FusedLocationProvider (GPS sensor), Camera/Gallery (photo capture via FileProvider) and Firebase Firestore (community board). Handling permissions, async callbacks and error states taught me that real apps are mostly about managing failure gracefully.</div>
           <div class="btn-row">
-            <a class="btn" href="https://github.com/nurlailatulhuda11/FindIt-Project2" target="_blank" rel="noopener">💻 GitHub</a>
+            <a class="btn" href="https://github.com/nurlailatulhuda11/FindIt-Project2" target="_blank" rel="noopener">💻 View on GitHub</a>
             <a class="btn ghost" href="https://youtu.be/xQzeMlgV4Tg" target="_blank" rel="noopener">▶ Watch Video</a>
           </div>
         </div>
