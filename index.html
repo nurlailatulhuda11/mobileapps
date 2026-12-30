@@ -89,19 +89,43 @@
   }
   .card p{margin:0 0 12px;color:var(--muted);font-size:.95rem;}
   
-  /* ---------- Screenshot Grid (Macam Contoh) ---------- */
-  .screenshot-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 14px;
-    padding: 16px;
-    background: #fff;
-  }
+  /* Grid 2 kolum */
+.screenshot-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  padding: 16px;
+  background: #fff;
+}
 
-  .screenshot-grid.single {
-    grid-template-columns: 1fr;
-  }
+/* Setiap kotak gambar */
+.shot-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: #FDF6F6;
+  border: 1px solid #F0E2E2;
+  border-radius: 12px;
+  padding: 10px;
+}
 
+/* Gambar dalam kotak */
+.shot-item img {
+  width: 100%;
+  height: 280px; /* tinggi tetap supaya sama rata */
+  object-fit: contain; /* jangan potong gambar */
+  border-radius: 8px;
+  margin-bottom: 8px;
+}
+
+/* Caption bawah gambar */
+.shot-caption {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #333;
+  text-align: center;
+  line-height: 1.3;
+}
   .shot-item {
     display: flex;
     flex-direction: column;
